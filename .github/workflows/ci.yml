@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # No dependencies, so there is nothing to install and no lockfile to keep in sync.
+      - name: Unit tests
+        run: npm test
+      - name: Compare a lenient mock against a strict one
+        run: node scripts/compare.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mock-comparison
+          path: results/report.md
