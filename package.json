@@ -1,0 +1,14 @@
+{
+  "name": "contract-mock-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A mock API that validates requests against the contract, so client tests can actually fail",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "compare": "node scripts/compare.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
