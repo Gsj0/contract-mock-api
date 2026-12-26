@@ -51,3 +51,6 @@ node scripts/compare.mjs  # writes results/report.md
 
 - Repository: https://github.com/Gsj0/contract-mock-api
 - Tags: #QA #Testing #APITesting #Mocking
+- Write-up: https://dev.to/usifz/my-mock-api-passed-five-broken-clients-then-failed-all-five-4kal
+- Bluesky: https://bsky.app/profile/usifz.bsky.social/post/3n5kxyn5unk27
+- X post: pending (X is quiet this week)
