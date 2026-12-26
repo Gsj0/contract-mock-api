@@ -1,0 +1,50 @@
+{
+  "name": "orders-api",
+  "version": "1.0.0",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "request": { "body": null, "query": [] },
+      "response": { "status": 200, "body": { "status": "ok" } }
+    },
+    {
+      "method": "GET",
+      "path": "/orders/:id",
+      "request": {
+        "params": { "id": { "type": "string", "pattern": "^ord_[0-9]{3}$" } }
+      },
+      "response": {
+        "status": 200,
+        "body": { "id": "ord_100", "status": "open", "total_cents": 2500 }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "request": {
+        "body": {
+          "required": ["customer_id", "items"],
+          "properties": {
+            "customer_id": { "type": "string", "pattern": "^cus_[0-9]{3}$" },
+            "items": { "type": "array", "minItems": 1 },
+            "currency": { "type": "string", "enum": ["USD", "EUR", "EGP"] }
+          }
+        }
+      },
+      "response": { "status": 201, "body": { "id": "ord_100", "status": "open" } }
+    },
+    {
+      "method": "POST",
+      "path": "/orders/:id/cancel",
+      "request": {
+        "params": { "id": { "type": "string", "pattern": "^ord_[0-9]{3}$" } },
+        "body": {
+          "required": ["reason"],
+          "properties": { "reason": { "type": "string", "enum": ["customer", "fraud", "duplicate"] } }
+        }
+      },
+      "response": { "status": 200, "body": { "id": "ord_100", "status": "cancelled" } }
+    }
+  ]
+}
